@@ -30,7 +30,7 @@ function Index() {
         <img src={hero} alt="" width={1920} height={1088} fetchPriority="high" className="absolute inset-0 size-full object-cover opacity-50" />
         <div className="absolute inset-0 bg-linear-to-b from-background/40 via-background/30 to-background" />
         <div className="relative mx-auto w-full max-w-7xl px-4 py-20 text-center">
-          <p className="font-type text-xs uppercase tracking-[0.4em] text-muted-foreground sm:text-sm">KBP COLLEGE · COMPUTER SCIENCE DEPARTMENT PRESENTS</p>
+          <p className="font-type text-xs uppercase tracking-[0.4em] text-muted-foreground sm:text-sm">DEPARTMENTS OF COMPUTER SCIENCE, DATA SCIENCE AND ARTIFICIAL INTELLIGENCE & MACHINE LEARNING PRESENTS</p>
           <h1 className="animate-flicker mt-4 [animation-duration:9s]"><Logo size="xl" /></h1>
           <p className="mt-4 font-type text-lg text-foreground/90">{fest.tagline}</p>
           <p className="mt-1 text-sm text-muted-foreground">{fest.dateLabel} · {fest.college.name}</p>
@@ -53,7 +53,7 @@ function Index() {
         <h2 id="depts" className="sr-only">Departments</h2>
         <div className="grid gap-6 md:grid-cols-3">
           {fest.departments.map((d, i) => (
-            <motion.div key={d.code} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.1 }}
+            <motion.div key={d.name} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.1 }}
               className="rounded-sm border border-border bg-card/70 p-6 transition hover:border-primary hover:shadow-glow">
               <p className="font-type text-4xl text-glow">{d.code}</p>
               <h3 className="mt-2 text-lg font-bold">{d.name}</h3>

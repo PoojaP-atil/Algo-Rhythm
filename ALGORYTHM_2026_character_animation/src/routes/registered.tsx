@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { motion } from "framer-motion";
-import { CheckCircle2 } from "lucide-react";
+import { CheckCircle2, MessageCircle } from "lucide-react";
 import { getEvent } from "@/config/events";
 
 export const Route = createFileRoute("/registered")({
@@ -38,9 +38,30 @@ function Registered() {
         <p className="mt-2 text-sm text-muted-foreground">{payment === "online" ? "Payment reference is pending organiser verification." : "Pay the entry fee at the registration desk on event day."}</p>
         <p className="mt-3 text-sm text-muted-foreground">Save this ID and show it at the registration desk.</p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
-          <Link to="/events" className="rounded-sm border border-border px-5 py-2 font-type text-sm uppercase tracking-widest hover:border-primary">More events</Link>
-          <Link to="/" className="rounded-sm bg-primary px-5 py-2 font-type text-sm uppercase tracking-widest text-primary-foreground">Home</Link>
-        </div>
+  <Link
+    to="/events"
+    className="rounded-sm border border-border px-5 py-2 font-type text-sm uppercase tracking-widest hover:border-primary"
+  >
+    More events
+  </Link>
+
+  <Link
+    to="/"
+    className="rounded-sm bg-primary px-5 py-2 font-type text-sm uppercase tracking-widest text-primary-foreground"
+  >
+    Home
+  </Link>
+</div>
+
+<a
+  href="https://chat.whatsapp.com/Bkvj1ykc6unARb6u9xKSfP?s=sw&p=a&iam=2"
+  target="_blank"
+  rel="noopener noreferrer"
+  className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-sm bg-[#25D366] px-5 py-3 font-semibold text-white transition hover:bg-[#20BA5A]"
+>
+  <MessageCircle className="size-5" />
+  Contact us on WhatsApp
+</a>
       </motion.div>
     </div>
   );
