@@ -20,8 +20,8 @@ function RegistrationPage() {
   const { event } = Route.useLoaderData();
   const upiPaymentUrl = (amount: number) => {
   const params = new URLSearchParams({
-    pa: "abc@ybl",
-    pn: "abc",
+    pa: "7304668178@ybl",
+    pn: "Rashi Shekhar Patil",
     am: amount.toFixed(2),
     cu: "INR",
     tn: `ALGORHYTHM 2026 - ${event.title}`,
