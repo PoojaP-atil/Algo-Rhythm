@@ -22,7 +22,7 @@ function About() {
     { n: events.length, l: "Competitions" },
     { n: 2, l: "Days" },
     { n: 3, l: "Departments" },
-    { n: "₹50K+", l: "Prize pool" },
+    { n: "Exciting Price Poll", l: "Prize pool" },
   ];
   return (
     <div className="mx-auto max-w-6xl px-4">

@@ -10,7 +10,7 @@ export const navLinks = [
   { to: "/events", label: "Events" },
   { to: "/brochures", label: "Brochures" },
   { to: "/schedule", label: "Schedule" },
-  { to: "/core-team", label: "Core Team" },
+  { to: "/core-team", label: "CoreTeam" },
   { to: "/contact", label: "Contact" },
 ] as const;
 

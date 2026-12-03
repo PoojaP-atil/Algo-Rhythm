@@ -12,8 +12,8 @@ export const fest = {
     mapEmbedUrl: "https://www.google.com/maps?q=Karmveer+Bhaurao+Patil+College+Maharashtra&output=embed",
   },
   departments: [{
-    code: "CS",
-    name: "Computer Science Department",
+    code: "CS, DS, AIML",
+    name: "Computer Science, Data Science, Artificial Intelligence & Machine Learning Department",
     blurb: "Building ideas, solving problems and bringing technology to life."
   }],
   eventHeads: [
