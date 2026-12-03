@@ -8,9 +8,14 @@ require("dotenv").config({ path: path.join(__dirname, ".env") });
 
 const app = express();
 
+
 const allowedOrigins = [
   "http://localhost:5173",
   "http://127.0.0.1:5173",
+  "http://localhost:8084",
+  "http://127.0.0.1:8084",
+  "http://192.168.1.104:8084",
+  "http://192.168.1.104:8081",
   ...(process.env.FRONTEND_URL
     ? process.env.FRONTEND_URL.split(",").map(url => url.trim())
     : [])
@@ -21,10 +26,12 @@ app.use(cors({
     if (!origin || allowedOrigins.includes(origin)) {
       callback(null, true);
     } else {
+      console.error("Blocked CORS origin:", origin);
       callback(new Error("Not allowed by CORS"));
     }
   }
 }));
+
 
 app.use(express.json());
 
@@ -63,7 +70,7 @@ app.get("/", (req, res) => {
   res.send("ALGORHYTHM 2026 backend is running!");
 });
 
-// Receive registration and save it to the correct sheet.
+// Receive registration and save it to the correct Google Sheet tab.
 app.post("/api/register", async (req, res) => {
   try {
     const {
@@ -73,8 +80,7 @@ app.post("/api/register", async (req, res) => {
       phone,
       classdept,
       team,
-      payment,
-      transaction
+      payment
     } = req.body;
 
     if (!eventId || !eventSheets[eventId]) {
@@ -103,21 +109,15 @@ app.post("/api/register", async (req, res) => {
       });
     }
 
-    if (payment === "online" && !transaction?.trim()) {
-      return res.status(400).json({
-        success: false,
-        message: "UPI transaction reference is required."
-      });
-    }
-
     const selectedEvent = eventSheets[eventId];
+
     const registrationId =
       `ALGO26-${crypto.randomBytes(3).toString("hex").toUpperCase()}`;
 
-    const paymentStatus =
-      payment === "cash"
-        ? "Pay at venue"
-        : "Reference submitted, verification pending";
+    const paymentMethod =
+      payment === "cash" ? "Cash at venue" : "Online / UPI at venue";
+
+    const paymentStatus = "Payment pending - Pay at venue";
 
     const registrationDate = new Date().toISOString();
 
@@ -129,8 +129,8 @@ app.post("/api/register", async (req, res) => {
       classdept.trim(),
       selectedEvent.title,
       team?.trim() || "",
-      payment === "cash" ? "Cash at venue" : "Online UPI",
-      payment === "online" ? transaction.trim() : "",
+      paymentMethod,
+      "",
       paymentStatus,
       registrationDate
     ];
