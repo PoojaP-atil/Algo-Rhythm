@@ -18,34 +18,103 @@ export const Route = createFileRoute("/register/$eventId")({
 
 function RegistrationPage() {
   const { event } = Route.useLoaderData();
+  const upiPaymentUrl = (amount: number) => {
+  const params = new URLSearchParams({
+    pa: "abc@ybl",
+    pn: "abc",
+    am: amount.toFixed(2),
+    cu: "INR",
+    tn: `ALGORHYTHM 2026 - ${event.title}`,
+    tr: `ALGO26-${Date.now()}`,
+  });
+
+  return `upi://pay?${params.toString()}`;
+};
   const navigate = useNavigate();
   const [payment, setPayment] = useState<"cash" | "online">("cash");
   const [submitted, setSubmitted] = useState(false);
-  const [form, setForm] = useState({ name: "", email: "", phone: "", college: "", team: "", transaction: "" });
+  const [form, setForm] = useState({ name: "", email: "", phone: "", classdept: "", team: "", transaction: "" });
   const [error, setError] = useState("");
 
   function update(key: keyof typeof form, value: string) {
     setForm((current) => ({ ...current, [key]: value }));
   }
 
-  function submit(e: FormEvent<HTMLFormElement>) {
+ 
+  async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    if (payment === "online" && !form.transaction.trim()) {
-      setError("Add your UPI transaction reference after making the payment. If payment details have not been shared, choose Cash at venue.");
-      return;
-    }
-    const id = `ALGO26-${Math.random().toString(36).slice(2, 8).toUpperCase()}`;
-    const record = { id, eventId: event.id, eventTitle: event.title, ...form, payment, paymentStatus: payment === "cash" ? "Pay at venue" : "Reference submitted, verification pending", createdAt: new Date().toISOString() };
-    try {
-      const existing = JSON.parse(localStorage.getItem("algorhythm_registrations") || "[]");
-      localStorage.setItem("algorhythm_registrations", JSON.stringify([...existing, record]));
-    } catch {
-      setError("Your browser could not save this registration. Please try again.");
-      return;
-    }
+    setError("");
     setSubmitted(true);
-    void navigate({ to: "/registered", search: { id, event: event.id, payment } });
+
+    if (payment === "online" && !form.transaction.trim()) {
+      <button
+  type="button"
+  onClick={() => {
+    const amount = Number(
+      String(event.fee).replace(/[^0-9.]/g, "")
+    );
+
+    if (!Number.isFinite(amount) || amount <= 0) {
+      setError("Please check the event registration fee.");
+      return;
+    }
+
+    window.location.href = upiPaymentUrl(amount);
+  }}
+  className="mt-4 w-full rounded-sm bg-primary py-3 font-semibold text-primary-foreground"
+>
+  Pay Now with UPI
+</button>
+      setError("Add your UPI transaction reference after making the payment. If payment details have not been shared, choose Cash at venue.");
+      setSubmitted(false);
+      return;
+    }
+
+    try {
+      const response = await fetch("http://localhost:5000/api/register", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          eventId: event.id,
+          name: form.name,
+          email: form.email,
+          phone: form.phone,
+          classdept: form.classdept,
+          team: form.team,
+          payment,
+          transaction: form.transaction,
+        }),
+      });
+
+      const result = await response.json();
+
+      if (!response.ok || !result.success) {
+        throw new Error(result.message || "Registration failed. Please try again.");
+      }
+
+      setSubmitted(false);
+
+      void navigate({
+        to: "/registered",
+        search: {
+          id: result.registrationId,
+          event: event.id,
+          payment,
+        },
+      });
+
+    } catch (err) {
+      setError(
+        err instanceof Error
+          ? err.message
+          : "Could not connect to the server. Please try again."
+      );
+      setSubmitted(false);
+    }
   }
+
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-12">
@@ -60,7 +129,7 @@ function RegistrationPage() {
             <label className="block text-sm">Full name<input required autoComplete="name" value={form.name} onChange={(e) => update("name", e.target.value)} className="mt-2 w-full rounded-sm border border-border bg-background px-3 py-3 outline-none focus:border-primary" placeholder="Your name" /></label>
             <label className="block text-sm">Email<input required type="email" autoComplete="email" value={form.email} onChange={(e) => update("email", e.target.value)} className="mt-2 w-full rounded-sm border border-border bg-background px-3 py-3 outline-none focus:border-primary" placeholder="you@example.com" /></label>
             <label className="block text-sm">Mobile number<input required type="tel" autoComplete="tel" value={form.phone} onChange={(e) => update("phone", e.target.value)} className="mt-2 w-full rounded-sm border border-border bg-background px-3 py-3 outline-none focus:border-primary" placeholder="10-digit mobile number" /></label>
-            <label className="block text-sm">College name<input required value={form.college} onChange={(e) => update("college", e.target.value)} className="mt-2 w-full rounded-sm border border-border bg-background px-3 py-3 outline-none focus:border-primary" placeholder="Your college" /></label>
+            <label className="block text-sm">Class name<input required value={form.classdept} onChange={(e) => update("classdept", e.target.value)} className="mt-2 w-full rounded-sm border border-border bg-background px-3 py-3 outline-none focus:border-primary" placeholder="Your class" /></label>
           </div>
           {event.teamSize.max > 1 && <label className="block text-sm">Team members / team name <span className="text-muted-foreground">(if applicable)</span><input value={form.team} onChange={(e) => update("team", e.target.value)} className="mt-2 w-full rounded-sm border border-border bg-background px-3 py-3 outline-none focus:border-primary" placeholder="Names or team name" /></label>}
           <div>
@@ -72,7 +141,7 @@ function RegistrationPage() {
           </div>
           {payment === "online" && <div className="rounded-sm border border-primary/40 bg-primary/5 p-4 text-sm"><p className="font-semibold text-primary-glow">Online payment setup pending</p><p className="mt-1 text-muted-foreground">The organisers must share the official UPI ID or payment link. Do not send money to an unverified account. Once paid through the official channel, enter the transaction reference below.</p><label className="mt-3 block">UPI transaction reference<input required value={form.transaction} onChange={(e) => update("transaction", e.target.value)} className="mt-2 w-full rounded-sm border border-border bg-background px-3 py-3 outline-none focus:border-primary" placeholder="Enter UPI reference / UTR" /></label></div>}
           {error && <p role="alert" className="rounded-sm border border-destructive/50 bg-destructive/10 p-3 text-sm text-destructive">{error}</p>}
-          <div className="flex gap-2 rounded-sm bg-background/70 p-3 text-xs text-muted-foreground"><ShieldAlert className="size-4 shrink-0 text-primary" />This demo saves registrations in this browser only. It does not send details to the organisers or process payments until a backend and payment gateway are connected.</div>
+          <div className="flex gap-2 rounded-sm bg-background/70 p-3 text-xs text-muted-foreground"><ShieldAlert className="size-4 shrink-0 text-primary" />Your registration details will be securely submitted to the organisers' registration system. Online payment references remain pending verification.</div>
           <button disabled={submitted} type="submit" className="w-full rounded-sm bg-primary py-4 font-type text-sm uppercase tracking-[0.25em] text-primary-foreground shadow-glow transition hover:bg-primary-glow disabled:opacity-50"><UserRound className="mr-2 inline size-4" />Submit registration</button>
         </form>
       </motion.section>
