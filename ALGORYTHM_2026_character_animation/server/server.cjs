@@ -8,11 +8,22 @@ require("dotenv").config({ path: path.join(__dirname, ".env") });
 
 const app = express();
 
+const allowedOrigins = [
+  "http://localhost:5173",
+  "http://127.0.0.1:5173",
+  ...(process.env.FRONTEND_URL
+    ? process.env.FRONTEND_URL.split(",").map(url => url.trim())
+    : [])
+];
+
 app.use(cors({
-  origin: [
-    "http://localhost:5173",
-    "http://127.0.0.1:5173"
-  ]
+  origin: (origin, callback) => {
+    if (!origin || allowedOrigins.includes(origin)) {
+      callback(null, true);
+    } else {
+      callback(new Error("Not allowed by CORS"));
+    }
+  }
 }));
 
 app.use(express.json());
@@ -34,8 +45,14 @@ const eventSheets = {
   bgmi: { sheet: "BGMI", title: "E-Sports: BGMI" }
 };
 
+const credentials = process.env.GOOGLE_SERVICE_ACCOUNT_JSON
+  ? JSON.parse(process.env.GOOGLE_SERVICE_ACCOUNT_JSON)
+  : null;
+
 const auth = new google.auth.GoogleAuth({
-  keyFile: path.join(__dirname, "service-account.json"),
+  ...(credentials
+    ? { credentials }
+    : { keyFile: path.join(__dirname, "service-account.json") }),
   scopes: ["https://www.googleapis.com/auth/spreadsheets"]
 });
 
