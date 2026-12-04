@@ -29,7 +29,7 @@ export function CharacterCard({ event, index = 0 }: { event: FestEvent; index?: 
         <div className="absolute inset-0 bg-linear-to-t from-background via-background/30 to-transparent" />
         <div className="absolute inset-0 bg-primary/0 mix-blend-color transition duration-500 group-hover:bg-primary/25" />
         <div className="absolute inset-x-0 bottom-0 p-5">
-          <p className="font-type text-xs uppercase tracking-[0.3em] text-muted-foreground">{event.character} · {event.department}</p>
+          <p className="font-type text-xs uppercase tracking-[0.3em] text-muted-foreground">{event.character}</p>
           <h3 className="mt-1 text-xl font-bold leading-tight transition group-hover:text-glow">{event.title}</h3>
           <p className="mt-2 max-h-0 overflow-hidden text-sm text-muted-foreground opacity-0 transition-all duration-500 group-hover:max-h-20 group-hover:opacity-100 group-focus-visible:max-h-20 group-focus-visible:opacity-100">
             {event.tagline}

@@ -51,7 +51,7 @@ departments: [
   ],
   studentCoordinators: [
     { name: "Shruti Khandare", role: "Student Co-ordinator", phone: "9004029037", email: "Shrutiik11@gmail.com" },
-    { name: "Karan Ingle", role: "Student Co-ordinator", phone: "", email: "" },
+    { name: "Karan Ingle", role: "Student Co-ordinator", phone: "7208374078", email: "karaningle654@gmail.com" },
   ],
   socials: [
     { label: "Instagram", href: "https://www.instagram.com/algo_rhythm_techfest?dmpr=OTkwMmc1c3dpNWNo" },
