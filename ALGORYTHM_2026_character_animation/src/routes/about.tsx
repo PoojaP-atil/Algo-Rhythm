@@ -20,7 +20,7 @@ export const Route = createFileRoute("/about")({
 function About() {
   const stats = [
     { n: events.length, l: "Competitions" },
-    { n: 2, l: "Days" },
+    { n: 1, l: "Days" },
     { n: 3, l: "Departments" },
     { n: "Exciting Price Poll", l: "Prize pool" },
   ];
