@@ -31,7 +31,27 @@ function Brochures() {
               <p className="font-type text-xs uppercase tracking-widest text-muted-foreground">{e.character}</p>
               <p className="font-semibold">{e.title}</p>
               <div className="mt-3 flex gap-2 text-sm">
-                <button type="button" onClick={() => setActive(e.id)} className="flex items-center gap-1 rounded-sm border border-border px-3 py-1 hover:border-primary"><Eye className="size-4" />Preview</button>
+
+{/* Desktop Preview */}
+<button
+  type="button"
+  onClick={() => setActive(e.id)}
+  className="hidden md:flex items-center gap-1 rounded-sm border border-border px-3 py-1 hover:border-primary"
+>
+  <Eye className="size-4" />
+  Preview
+</button>
+
+{/* Mobile Preview */}
+<a
+  href={e.brochure}
+  target="_blank"
+  rel="noopener noreferrer"
+  className="flex md:hidden items-center gap-1 rounded-sm border border-border px-3 py-1 hover:border-primary"
+>
+  <Eye className="size-4" />
+  Preview
+</a>
                 <a href={e.brochure} download className="flex items-center gap-1 rounded-sm border border-border px-3 py-1 hover:border-primary"><Download className="size-4" />Download</a>
                 <Link to="/events/$eventId" params={{ eventId: e.id }} className="px-2 py-1 text-primary-glow">Details</Link>
               </div>
