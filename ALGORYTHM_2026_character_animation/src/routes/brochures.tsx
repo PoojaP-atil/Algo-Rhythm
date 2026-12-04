@@ -60,37 +60,30 @@ function Brochures() {
         </ul>
        
 
+
 {current && (
   <div className="overflow-hidden rounded-sm border border-border bg-card">
-    {/* Desktop PDF preview - unchanged */}
-    <div className="hidden md:block">
-      <object
-        data={current.brochure}
-        type="application/pdf"
-        className="h-[75vh] w-full"
-        aria-label={`${current.title} brochure`}
-      >
-        <p className="p-6 text-muted-foreground">
-          Your browser can't preview PDFs.
-          <a href={current.brochure} className="text-primary-glow underline">
-            Open the brochure
-          </a>.
-        </p>
-      </object>
-    </div>
-
-    {/* Mobile PDF preview */}
-    <div className="md:hidden">
-      <iframe
-        src={`https://docs.google.com/gview?embedded=1&url=${encodeURIComponent(
-          new URL(current.brochure, window.location.origin).href
-        )}`}
-        className="h-[75vh] w-full"
-        title={`${current.title} brochure preview`}
-      />
-    </div>
+    <object
+      data={current.brochure}
+      type="application/pdf"
+      className="h-[75vh] w-full"
+      aria-label={`${current.title} brochure`}
+    >
+      <p className="p-6 text-muted-foreground">
+        Your browser can't preview PDFs.
+        <a
+          href={current.brochure}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-primary-glow underline"
+        >
+          Open the brochure
+        </a>.
+      </p>
+    </object>
   </div>
 )}
+
 
 
       </div>
