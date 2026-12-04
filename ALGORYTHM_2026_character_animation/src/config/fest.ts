@@ -7,15 +7,29 @@ export const fest = {
   college: {
     name: "Karmveer Bhaurao Patil College",
     address: "Karmveer Bhaurao Patil College, Maharashtra, India",
-    email: "",
+    email: "tech.algorhythm26@gmail.com",
     phone: "",
     mapEmbedUrl: "https://www.google.com/maps?q=Karmveer+Bhaurao+Patil+College+Maharashtra&output=embed",
   },
-  departments: [{
-    code: "CS, DS & AIML",
-    name: "Computer Science, Data Science, Artificial Intelligence & Machine Learning Department",
+  
+departments: [
+  {
+    code: "CS",
+    name: "Computer Science",
     blurb: "Building ideas, solving problems and bringing technology to life."
-  }],
+  },
+  {
+    code: "DS",
+    name: "Data Science",
+    blurb: "Transforming data into meaningful insights and smarter decisions."
+  },
+  {
+    code: "AIML",
+    name: "Artificial Intelligence & Machine Learning",
+    blurb: "Creating intelligent solutions through AI and machine learning."
+  }
+],
+
   eventHeads: [
     {
       title: "E-Sports",
@@ -37,6 +51,7 @@ export const fest = {
   ],
   studentCoordinators: [
     { name: "Shruti Khandare", role: "Student Co-ordinator", phone: "9004029037", email: "Shrutiik11@gmail.com" },
+    { name: "Karan Ingle", role: "Student Co-ordinator", phone: "", email: "" },
   ],
   socials: [
     { label: "Instagram", href: "https://www.instagram.com/algo_rhythm_techfest?dmpr=OTkwMmc1c3dpNWNo" },

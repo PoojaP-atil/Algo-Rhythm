@@ -18,7 +18,7 @@ const teams = [
   { name: "E-Sports Team", people: [{ name: "Sameer Bhosale", role: "Head" }, { name: "Satej Patil", role: "Co-Head" }] },
   { name: "Games Team", people: [{ name: "Vaishnav Madhavi", role: "Head" }, { name: "Soham Pawar", role: "Co-Head" }] },
   { name: "Discipline Team", people: [{ name: "Vrugved Parab", role: "Head" }] },
-  { name: "Backend Team", people: [{ name: "Aditi Raut", role: "Head" }, {name: "Harsh Palkar", role: "Co-Head"}] }
+  { name: "Backend Team", people: [{ name: "Aditi Raut", role: "Head" }, {name: "Harsh Palkar", role: "Co-Head"}] },
   { name: "Social Media Team", people: [{ name: "Devanshu Bhagat", role: "Head" }, { name: "Sankruti Waychal", role: "Co-Head" }] },
 ];
 

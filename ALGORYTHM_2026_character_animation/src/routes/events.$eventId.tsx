@@ -99,7 +99,7 @@ function EventPage() {
         </div>
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="space-y-10">
           <header>
-            <p className="font-type text-sm uppercase tracking-[0.3em] text-muted-foreground">{e.character} · {e.department}</p>
+            <p className="font-type text-sm uppercase tracking-[0.3em] text-muted-foreground">{e.character}</p>
             <h1 className="mt-2 text-4xl font-bold text-glow sm:text-5xl">{e.title}</h1>
             <p className="mt-3 font-type text-lg">{e.tagline}</p>
             <p className="mt-4 text-muted-foreground">{e.description}</p>

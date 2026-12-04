@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Instagram, MapPin } from "lucide-react";
+import { Instagram, Mail, MapPin } from "lucide-react";
 import { fest } from "@/config/fest";
 import { PageHeader } from "@/components/site/PageHeader";
 
@@ -28,7 +28,6 @@ function People({ title, people }: { title: string; people: readonly Person[] })
             <p className="font-semibold text-foreground">{p.name}</p>
             <p className="text-muted-foreground">{p.role}</p>
             {p.phone ? <a href={`tel:${p.phone.replace(/[^+0-9]/g, "")}`} className="mt-2 block hover:text-primary-glow">{p.phone}</a> : <p className="mt-2 text-muted-foreground/80">Contact number: To be announced</p>}
-            {p.email ? <a href={`mailto:${p.email}`} className="block break-all hover:text-primary-glow">{p.email}</a> : <p className="text-muted-foreground/80">Email: To be announced</p>}
           </li>
         ))}
       </ul>
@@ -46,7 +45,8 @@ function Contact() {
           <section className="rounded-sm border border-primary bg-card/70 p-6 shadow-glow">
             <h2 className="text-2xl font-bold">{c.name}</h2>
             <p className="mt-3 flex gap-2 text-muted-foreground"><MapPin className="size-5 shrink-0 text-primary" />{c.address}</p>
-            <a href={fest.socials[0].href} target="_blank" rel="noreferrer" className="mt-4 inline-flex items-center gap-2 text-primary-glow hover:underline"><Instagram className="size-5" />Follow ALGORHYTHM on Instagram</a>
+            <a href={fest.socials[0].href} target="_blank" rel="noreferrer" className="mt-4 inline-flex items-center gap-2 text-primary-glow hover:underline"><Instagram className="size-5" />Follow ALGO-RHYTHM on Instagram</a>
+            <a href={`mailto:${c.email}`} className="mt-4 flex w-fit items-center gap-2 text-primary-glow hover:underline"><Mail className="size-5" />Email ALGO-RHYTHM</a>
           </section>
           <People title="Faculty Co-ordinator" people={fest.facultyCoordinators} />
           <People title="Student Co-ordinator" people={fest.studentCoordinators} />

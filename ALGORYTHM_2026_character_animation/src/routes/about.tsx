@@ -35,17 +35,22 @@ function About() {
           </div>
         ))}
       </div>
-      <div className="mt-16 space-y-6">
-        {fest.departments.map((d) => (
-          <article key={d.code} className="grid gap-4 rounded-sm border border-border bg-card/60 p-6 md:grid-cols-[160px_1fr]">
-            <p className="font-type text-5xl text-glow">{d.code}</p>
-            <div>
-              <h2 className="text-2xl font-bold">Department of {d.name}</h2>
-              <p className="mt-2 text-muted-foreground">{d.blurb}</p>
-            </div>
-          </article>
-        ))}
-      </div>
+      
+<div className="mt-16 space-y-6">
+  {fest.departments.map((d) => (
+    <article
+      key={d.code}
+      className="rounded-sm border border-border bg-card/60 p-6"
+    >
+      <p className="font-type text-5xl text-glow">{d.code}</p>
+      <h2 className="mt-3 text-2xl font-bold">
+        Department of {d.name}
+      </h2>
+      <p className="mt-2 text-muted-foreground">{d.blurb}</p>
+    </article>
+  ))}
+</div>
+
     </div>
   );
 }
