@@ -29,7 +29,6 @@ function CoreTeam() {
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {teams.map((team, index) => (
           <section key={team.name} className="rounded-sm border border-border bg-card/70 p-6 transition hover:border-primary hover:shadow-glow">
-            <p className="font-type text-xs uppercase tracking-[0.3em] text-primary-glow">Team {String(index + 1).padStart(2, "0")}</p>
             <h2 className="mt-2 text-2xl font-bold">{team.name}</h2>
             <ul className="mt-5 space-y-4">
               {team.people.map((person) => (
